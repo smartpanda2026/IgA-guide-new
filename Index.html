@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive IgA Nephropathy Treatment Planner | KDIGO 2025</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <style>
+        :root {
+            --primary: #1a6bc4;
+            --primary-dark: #0e55a5;
+            --danger: #dc2626;
+            --warning: #e67e22;
+            --success: #16a34a;
+            --bg: #f4f7fc;
+            --card-bg: #ffffff;
+            --border: #e3ecf5;
+            --text: #0b2b4a;
+            --text-secondary: #5c7fa0;
+            --accent-pink: #c41e7f;
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 12mm 15mm;
+            }
+            body {
+                background: white;
+                padding: 0;
+                font-size: 10pt;
+            }
+            .app-container {
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+                padding: 0;
+                border: none;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+                margin-bottom: 12px;
+                padding: 10px 14px;
+                border-radius: 6px;
+            }
+            .card-highlight {
+                border-left: 4px solid var(--primary);
+            }
+            input[type="range"] { display: none; }
+            .slider-ticks { display: none; }
+            .btn { display: none; }
+            .btn-toolbar { display: none; }
+            .digital-input-group { display: none; }
+            .oxford-toggle-label input { display: inline-block; }
+            .oxford-toggles { display: flex; }
+            .badge-accent { animation: none; }
+            .chart-container {
+                height: 320px;
+                border: 1px solid #ddd;
+                padding: 6px;
+            }
+            .chart-container canvas { max-height: 290px; }
+            .followup-entry-table input {
+                border: none;
+                background: transparent;
+                font-size: 8pt;
+                width: 60px;
+            }
+            .protocol-card { border: 1px solid #ddd; }
+            .complement-card { border: 1px solid #f9a8d4; }
+            .rx-table th { background: #1a3a5c !important; color: white !important; }
+            .rx-table td { border-bottom: 1px solid #ccc; }
+            .alert { border-left-width: 4px; }
+            h1 { font-size: 16pt; }
+            .card-title { font-size: 11pt; }
+            .print-header {
+                display: block !important;
+                text-align: center;
+                border-bottom: 3px double #1a3a5c;
+                padding-bottom: 10px;
+                margin-bottom: 16px;
+            }
+            .print-footer {
+                display: block !important;
+                text-align: center;
+                font-size: 8pt;
+                color: #666;
+                border-top: 1px solid #ccc;
+                padding-top: 8px;
+                margin-top: 16px;
+            }
+            .print-watermark {
+                display: block !important;
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%) rotate(-30deg);
+                font-size: 60pt;
+                color: rgba(0,0,0,0.03);
+                pointer-events: none;
+                z-index: 0;
+                white-space: nowrap;
+                font-weight: 900;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            display: flex;
+            justify-content: center;
+            padding: 2rem 1rem;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .print-header { display: none; }
+        .print-footer { display: none; }
+        .print-watermark { display: none; }
+
+        .app-container {
+            max-width: 1100px;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px -12px rgba(0,20,40,0.25);
+            padding: 2rem 2rem 2.5rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .app-container {
+                padding: 1rem 0.8rem 1.2rem;
+                border-radius: 14px;
+            }
+        }
+
+        /* Print header */
+        .print-header-content {
+            display: none;
+        }
+        @media print {
+            .print-header-content {
+                display: block;
+            }
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .main-title {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 0;
+            line-height: 1.3;
+        }
+        .main-title .subtitle {
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            display: block;
+        }
+        @media (max-width: 600px) {
+            .main-title { font-size: 1.2rem; }
+        }
+        .badge {
+            background: var(--text);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+        .badge-accent {
+            background: var(--accent-pink);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            animation: pulse 2s infinite;
+            white-space: nowrap;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        .divider-line {
+            border: none;
+            border-top: 2px solid #e0e8f2;
+            margin: 10px 0 18px 0;
+        }
+        .subhead {
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            border-left: 4px solid var(--primary);
+            padding-left: 14px;
+            background: #f0f6ff;
+            border-radius: 0 10px 10px 0;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+        .btn-toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-sm {
+            padding: 0.4rem 1rem;
+            font-size: 0.78rem;
+            border-radius: 30px;
+            border: 1px solid #c5d5e8;
+            background: white;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .btn-sm:hover {
+            background: #e7f0fe;
+            border-color: var(--primary);
+        }
+        .btn-sm.btn-primary-sm {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .btn-sm.btn-primary-sm:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.3rem 1.5rem;
+            margin-bottom: 18px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 6px rgba(0,30,60,0.03);
+        }
+        @media (max-width: 600px) {
+            .card { padding: 0.9rem 0.7rem; border-radius: 12px; margin-bottom: 12px; }
+        }
+        .card-highlight {
+            border-left: 5px solid var(--primary);
+            background: #f9fcff;
+        }
+        .card-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: var(--text);
+            margin: 0 0 0.7rem 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .pill {
+            background: #e6f0fa;
+            border-radius: 40px;
+            padding: 0.15rem 0.8rem;
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: #0057a3;
+            white-space: nowrap;
+        }
+
+        /* Grids */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+        .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 500px) {
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+        }
+
+        /* Input groups */
+        .input-group {
+            background: #f4f9ff;
+            border-radius: 12px;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid #dde9f5;
+        }
+        .input-group label {
+            font-weight: 500;
+            color: #1a4d74;
+            font-size: 0.7rem;
+            letter-spacing: 0.2px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.4rem 0.65rem;
+            border-radius: 20px;
+            border: 1px solid #c5d5e8;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text);
+            background: white;
+            transition: 0.15s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+            border-color: var(--primary);
+        }
+        .value-display {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text);
+            display: block;
+            margin: 2px 0;
+        }
+        .calc-result {
+            background: #e8f0fe;
+            border-radius: 20px;
+            padding: 0.2rem 0.8rem;
+            display: inline-block;
+            font-weight: 600;
+            color: #003366;
+            font-size: 0.8rem;
+            margin: 3px 3px 3px 0;
+        }
+
+        /* Digital input */
+        .digital-input-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+        .digital-input-group input {
+            width: 85px;
+            padding: 0.35rem 0.6rem;
+            border-radius: 18px;
+            border: 2px solid var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: center;
+            transition: 0.15s;
+        }
+        .digital-input-group input:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 0 3px rgba(26,107,196,0.12);
+        }
+        .digital-input-group .unit-label {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .digital-input-group .acr-input {
+            border-color: var(--accent-pink);
+            width: 100px;
+        }
+        .digital-input-group .acr-input:focus {
+            border-color: #9b1659;
+            box-shadow: 0 0 0 3px rgba(196,30,127,0.12);
+        }
+
+        /* Sliders */
+        input[type="range"] {
+            width: 100%;
+            height: 7px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(to right, #4caf50 0%, #ffc107 25%, #ff9800 50%, #f44336 75%, #b71c1c 90%, #7f0000 100%);
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            margin: 4px 0 2px 0;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        .slider-ticks {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2px;
+            margin-top: 1px;
+        }
+        .tick {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.58rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .tick::before {
+            content: '';
+            width: 2px;
+            height: 8px;
+            background: #7a9bb5;
+            display: block;
+            margin-bottom: 1px;
+        }
+        .tick-major {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.62rem;
+        }
+        .tick-major::before {
+            width: 3px;
+            height: 12px;
+            background: #1a3a5c;
+        }
+
+        /* Oxford */
+        .oxford-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 12px;
+            background: #f2f8fe;
+            padding: 11px 14px;
+            border-radius: 12px;
+            margin: 6px 0;
+            align-items: center;
+        }
+        .ox-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            background: white;
+            padding: 3px 9px;
+            border-radius: 20px;
+            border: 1px solid #d5e3ef;
+            font-size: 0.78rem;
+        }
+        .ox-letter { font-weight: 700; color: #004b8f; }
+        .ox-score {
+            background: #e6f0fa;
+            border-radius: 18px;
+            padding: 1px 8px;
+            font-weight: 700;
+            color: #003b6f;
+            font-size: 0.9rem;
+            min-width: 20px;
+            text-align: center;
+        }
+        .oxford-toggles {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin: 6px 0;
+        }
+        .oxford-toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #ecf3fa;
+            padding: 0.35rem 0.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: #154a70;
+            border: 2px solid transparent;
+            transition: 0.15s;
+            user-select: none;
+            min-height: 36px;
+        }
+        .oxford-toggle-label:hover {
+            background: #d9e8f8;
+            border-color: #a3c4e5;
+        }
+        .oxford-toggle-label:has(input:checked) {
+            background: #1a4d74;
+            border-color: #1a4d74;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(26,77,116,0.3);
+        }
+        .oxford-toggle-label input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* RPGN */
+        select.rpgn-select {
+            width: 100%;
+            padding: 0.55rem 0.8rem;
+            border-radius: 22px;
+            border: 2px solid var(--danger);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #7f1d1d;
+            background: #fef2f2;
+            cursor: pointer;
+        }
+
+        /* Protocol cards */
+        .protocol-card {
+            background: #f4f9ff;
+            border-radius: 10px;
+            padding: 0.6rem 0.9rem;
+            border: 1px solid #dde9f5;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .protocol-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(26,107,196,0.08);
+        }
+        .protocol-card:has(input:checked) {
+            border-color: var(--primary);
+            background: #e8f0fe;
+            box-shadow: 0 2px 10px rgba(26,107,196,0.12);
+        }
+        .protocol-card input[type="radio"] {
+            accent-color: var(--primary);
+            width: 17px;
+            height: 17px;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+        .protocol-card label {
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+        .protocol-card .proto-desc {
+            font-size: 0.66rem;
+            color: var(--text-secondary);
+            display: block;
+            margin-top: 2px;
+            margin-left: 22px;
+        }
+
+        /* Buttons */
+        .btn {
+            border: none;
+            background: white;
+            padding: 0.55rem 1.3rem;
+            border-radius: 45px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.15s;
+            min-height: 40px;
+            text-align: center;
+            border: 1px solid #b7cfE5;
+            color: #154a70;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.08); }
+        .btn-primary { background: var(--primary); border-color: var(--primary); color: white; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 8px; }
+
+        /* Tables */
+        .rx-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.77rem;
+            margin: 8px 0;
+            background: #f8fafe;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #dce5ef;
+        }
+        .rx-table th {
+            background: #1a3a5c;
+            color: white;
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.68rem;
+            letter-spacing: 0.2px;
+        }
+        .rx-table td {
+            padding: 7px 10px;
+            border-bottom: 1px solid #e5ecf5;
+            vertical-align: top;
+            line-height: 1.4;
+        }
+        .rx-table tr:last-child td { border-bottom: none; }
+        .rx-table .drug-name { font-weight: 700; color: #0b3d6b; font-size: 0.82rem; }
+        .rx-table .trial-ref { font-size: 0.63rem; color: var(--text-secondary); font-style: italic; }
+        .rx-table .highlight-dose { background: #fff3cd; font-weight: 700; padding: 2px 5px; border-radius: 4px; }
+
+        /* Follow-up table */
+        .followup-entry-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.74rem;
+            margin: 6px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #dce5ef;
+        }
+        .followup-entry-table th {
+            background: #0f3b5e;
+            color: white;
+            padding: 6px 7px;
+            font-weight: 600;
+            font-size: 0.65rem;
+            text-align: center;
+        }
+        .followup-entry-table td {
+            padding: 3px 5px;
+            border-bottom: 1px solid #e5ecf5;
+            text-align: center;
+        }
+        .followup-entry-table input {
+            width: 75px;
+            padding: 3px 5px;
+            border-radius: 12px;
+            border: 1px solid #c5d5e8;
+            font-size: 0.74rem;
+            text-align: center;
+        }
+        .followup-entry-table input:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 1px;
+        }
+
+        /* Chart */
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            padding: 0.7rem;
+            border: 1px solid var(--border);
+            margin-top: 8px;
+            position: relative;
+            height: 420px;
+        }
+        .chart-container canvas { max-height: 390px; }
+        .chart-legend-note {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 4px;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+            margin-top: 7px;
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+        .alert-info { background: #e8f4fd; border-left: 5px solid var(--primary); }
+        .alert-warning { background: #fcf3e9; border-left: 5px solid var(--warning); }
+        .alert-danger { background: #fef2f2; border-left: 5px solid var(--danger); }
+        .alert-success { background: #f0fdf4; border-left: 5px solid var(--success); }
+
+        .complement-card {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+            border: 1px solid #f9a8d4;
+            border-radius: 12px;
+            padding: 0.8rem 1.1rem;
+            margin-top: 8px;
+        }
+        .complement-card h4 { color: #9b1c5c; margin: 0 0 4px 0; font-size: 0.84rem; }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 22px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            color: white;
+        }
+        .risk-standard { background: #16a34a; }
+        .risk-moderate { background: #e6a817; color: #1a1a1a; }
+        .risk-aggressive { background: #e67e22; }
+        .risk-very-aggressive { background: #c0392b; }
+        .risk-rpgn { background: #991b1b; }
+        .risk-nephrotic { background: #7b1fa2; }
+
+        .footnote {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            border-top: 1px solid #d5e3ef;
+            padding-top: 12px;
+            margin-top: 16px;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        details {
+            margin-top: 5px;
+            background: #f8fafe;
+            border-radius: 8px;
+            padding: 5px 10px;
+            border: 1px solid #dce5ef;
+        }
+        details summary {
+            font-weight: 600;
+            color: #1a4d74;
+            cursor: pointer;
+            font-size: 0.76rem;
+        }
+    </style>
+</head>
+<body>
+<div class="app-container" id="app">
+    <!-- PRINT WATERMARK -->
+    <div class="print-watermark">IgAN Planner</div>
+
+    <!-- PRINT HEADER -->
+    <div class="print-header">
+        <h1 style="margin:0; font-size:18pt; color:#0b2b4a;">Comprehensive IgA Nephropathy Treatment Planner</h1>
+        <p style="margin:4px 0 0 0; font-size:9pt; color:#5c7fa0;">Based on KDIGO 2025 Guidelines · NefIgArd · TESTING · STOP-IgAN · APPLAUSE-IgAN</p>
+    </div>
+
+    <!-- SCREEN HEADER -->
+    <div class="header no-print">
+        <div>
+            <h1 class="main-title">Comprehensive IgA Nephropathy Treatment Planner
+                <span class="subtitle">KDIGO 2025 · Evidence-Based Clinical Decision Support</span>
+            </h1>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="badge-accent">Nefecon · TESTING · STOP-IgAN</span>
+            <span class="badge">KDIGO 2025</span>
+        </div>
+    </div>
+    <div class="btn-toolbar no-print" style="margin-bottom:14px;">
+        <button class="btn-sm btn-primary-sm" onclick="window.print()" title="Print treatment plan">🖨️ Print Professional Plan</button>
+        <button class="btn-sm" onclick="savePlan()" title="Save as JSON file">💾 Save Plan</button>
+        <button class="btn-sm" onclick="loadPlan()" title="Load saved plan">📂 Load Plan</button>
+    </div>
+    <div class="subhead no-print">
+        ⚕️ BSA/age-adjusted dosing · Digital proteinuria entry (up to 20 g/day) · ACR axis · 3-curve follow-up chart · Professional print layout
+    </div>
+
+    <!-- PATIENT DEMOGRAPHICS -->
+    <div class="card" id="demoCard">
+        <div class="card-title">👤 Patient Demographics <span class="pill">BSA & Age auto-calculated</span></div>
+        <div class="grid-4">
+            <div class="input-group">
+                <label for="patientDOB">Date of Birth</label>
+                <input type="date" id="patientDOB" value="1990-01-15" aria-label="Patient date of birth">
+            </div>
+            <div class="input-group">
+                <label>Calculated Age</label>
+                <span class="value-display" id="calculatedAge">35 years</span>
+            </div>
+            <div class="input-group">
+                <label for="patientWeight">Weight (kg)</label>
+                <input type="number" id="patientWeight" value="70" min="25" max="250" step="0.1">
+            </div>
+            <div class="input-group">
+                <label for="patientHeight">Height (cm)</label>
+                <input type="number" id="patientHeight" value="170" min="80" max="230" step="0.1">
+            </div>
+        </div>
+        <div style="margin-top:6px;">
+            <span class="calc-result">📐 BSA: <strong id="bsaValue">1.80</strong> m²</span>
+            <span class="calc-result">🎂 Age: <strong id="ageDisplay">35</strong> yrs</span>
+            <span class="calc-result">📏 BMI: <strong id="bmiValue">24.2</strong> kg/m²</span>
+        </div>
+    </div>
+
+    <!-- STEP 1: RISK -->
+    <div class="card card-highlight" id="riskCard">
+        <div class="card-title">📊 Step 1 · Risk Assessment <span class="pill">Digital entry + slider</span></div>
+        <div class="grid-2">
+            <div class="input-group">
+                <label for="proteinSlider">24-hour Proteinuria — Slider (0.1–8.0 g/day)</label>
+                <span class="value-display" id="proteinDisplay">0.8</span>
+                <input type="range" min="0.1" max="8.0" step="0.1" value="0.8" id="proteinSlider"
+                       aria-label="Proteinuria slider 0.1 to 8.0 grams per day">
+                <div class="slider-ticks">
+                    <span class="tick tick-major">0.1</span><span class="tick">0.5</span>
+                    <span class="tick tick-major">1.0</span><span class="tick">2.0</span>
+                    <span class="tick tick-major">3.5</span><span class="tick">5.0</span>
+                    <span class="tick tick-major">8.0</span>
+                </div>
+                <div class="digital-input-group">
+                    <label style="font-weight:600; font-size:0.74rem; color:#1a4d74;">Digital entry (up to 20 g/day):</label>
+                    <input type="number" id="proteinDigital" value="0.8" min="0.1" max="20.0" step="0.1"
+                           aria-label="Digital proteinuria entry up to 20 grams per day"
+                           title="Enter proteinuria value up to 20 g/day for nephrotic-range proteinuria">
+                    <span class="unit-label">g/day</span>
+                </div>
+                <div class="digital-input-group" style="margin-top:3px;">
+                    <label style="font-weight:600; font-size:0.74rem; color:var(--accent-pink);">Urine ACR:</label>
+                    <input type="number" id="acrDigital" placeholder="e.g., 350" min="1" max="2000" step="1"
+                           class="acr-input"
+                           aria-label="Urine albumin-to-creatinine ratio in mg per mmol"
+                           title="Enter ACR in mg/mmol (approximate conversion to g/day)">
+                    <span class="unit-label" style="color:var(--accent-pink);">mg/mmol</span>
+                    <span style="font-size:0.62rem; color:var(--text-secondary);">(≈ <span id="acrConverted">—</span> g/day)</span>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="egfrSlider">eGFR — Slider (8–130 mL/min/1.73m²)</label>
+                <span class="value-display" id="egfrDisplay">52</span>
+                <input type="range" min="8" max="130" step="1" value="52" id="egfrSlider"
+                       aria-label="eGFR slider 8 to 130 mL/min/1.73m²">
+                <div class="slider-ticks">
+                    <span class="tick tick-major">8</span><span class="tick">20</span>
+                    <span class="tick tick-major">45</span><span class="tick tick-major">60</span>
+                    <span class="tick">90</span><span class="tick tick-major">130</span>
+                </div>
+                <div class="digital-input-group">
+                    <label style="font-weight:600; font-size:0.74rem; color:#1a4d74;">Digital entry:</label>
+                    <input type="number" id="egfrDigital" value="52" min="5" max="150" step="1"
+                           aria-label="Digital eGFR entry" title="Enter eGFR value directly">
+                    <span class="unit-label">mL/min/1.73m²</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 2: MEST-C + RPGN -->
+    <div class="card" id="mestCard">
+        <div class="card-title">🧫 Step 2 · Oxford MEST-C & RPGN Diagnosis</div>
+        <div class="oxford-grid">
+            <span class="ox-item"><span class="ox-letter">M</span><span class="ox-score" id="mScore">1</span> mesangial</span>
+            <span class="ox-item"><span class="ox-letter">E</span><span class="ox-score" id="eScore">1</span> endocapillary</span>
+            <span class="ox-item"><span class="ox-letter">S</span><span class="ox-score" id="sScore">1</span> segmental</span>
+            <span class="ox-item"><span class="ox-letter">T</span><span class="ox-score" id="tScore">0</span> tubular atrophy</span>
+            <span class="ox-item"><span class="ox-letter">C</span><span class="ox-score" id="cScore">0</span> crescents</span>
+        </div>
+        <div class="oxford-toggles">
+            <label class="oxford-toggle-label"><input type="checkbox" id="mCheck" checked> M1</label>
+            <label class="oxford-toggle-label"><input type="checkbox" id="eCheck" checked> E1</label>
+            <label class="oxford-toggle-label"><input type="checkbox" id="sCheck" checked> S1</label>
+            <label class="oxford-toggle-label"><input type="checkbox" id="tCheck"> T1/T2</label>
+            <label class="oxford-toggle-label"><input type="checkbox" id="cCheck"> C1/C2</label>
+        </div>
+        <div style="margin-top:10px;">
+            <label for="rpgnSelect" style="font-weight:600; color:#7f1d1d; font-size:0.82rem;">🚨 RPGN Variant:</label>
+            <select class="rpgn-select" id="rpgnSelect" aria-label="RPGN variant diagnosis">
+                <option value="none">No RPGN features</option>
+                <option value="rpgn-crescents">RPGN: >50% crescents on biopsy</option>
+                <option value="rpgn-aki">RPGN: Rapid eGFR decline >30% in <3 months</option>
+                <option value="rpgn-nephritic">RPGN: Nephritic syndrome + AKI</option>
+                <option value="rpgn-anti-gbm">RPGN: Anti-GBM positive overlap</option>
+                <option value="rpgn-anca">RPGN: ANCA-positive overlap</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- STEP 3: PROTOCOL -->
+    <div class="card card-highlight" id="protocolCard">
+        <div class="card-title">💉 Step 3 · Steroid/Immunomodulation Protocol</div>
+        <div class="grid-2">
+            <div class="protocol-card">
+                <input type="radio" name="protocol" id="protoNefecon" value="nefecon" checked>
+                <label for="protoNefecon">✅ Nefecon (Budesonide TRF)</label>
+                <span class="proto-desc">16 mg/day × 9 months · NefIgArd (Lancet 2023)</span>
+            </div>
+            <div class="protocol-card">
+                <input type="radio" name="protocol" id="protoTesting" value="testing">
+                <label for="protoTesting">⚠️ TESTING Trial</label>
+                <span class="proto-desc">Methylprednisolone 0.4 mg/kg · JAMA 2022</span>
+            </div>
+            <div class="protocol-card">
+                <input type="radio" name="protocol" id="protoStopIgAN" value="stopigan">
+                <label for="protoStopIgAN">🔬 STOP-IgAN Trial</label>
+                <span class="proto-desc">Full immunosuppression · NEJM 2015</span>
+            </div>
+            <div class="protocol-card">
+                <input type="radio" name="protocol" id="protoPulse" value="pulse">
+                <label for="protoPulse">🚨 Pulse Steroids (RPGN)</label>
+                <span class="proto-desc">Methylprednisolone 500-1000 mg IV × 3d</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 4: TREATMENT -->
+    <div class="card" id="treatmentCard">
+        <div class="card-title">💊 Step 4 · Detailed Treatment Plan <span id="riskBadgeSpan"></span></div>
+        <div id="treatmentContent"></div>
+    </div>
+
+    <!-- FOLLOW-UP TABLE -->
+    <div class="card" id="followupCard">
+        <div class="card-title">📋 Follow-Up Data Entry <span class="pill">Enter actual values</span></div>
+        <div style="overflow-x:auto;">
+            <table class="followup-entry-table" id="followupEntryTable">
+                <thead>
+                    <tr>
+                        <th>Visit</th><th>Date</th><th>eGFR</th><th>Prot (g/d)</th><th>ACR (mg/mmol)</th><th>BP Sys</th><th>BP Dia</th><th>Wt (kg)</th><th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody id="followupEntryBody"></tbody>
+            </table>
+        </div>
+        <button class="btn btn-outline no-print" onclick="updateChartFromTable()" style="margin-top:6px;">🔄 Update Chart from Table</button>
+    </div>
+
+    <!-- CHART -->
+    <div class="card" id="chartCard">
+        <div class="card-title">📈 Follow-Up Chart · Triple-Axis: eGFR + Proteinuria + ACR</div>
+        <div class="chart-container">
+            <canvas id="followUpChart" aria-label="Follow-up chart with 3 curves: eGFR (blue, left axis), proteinuria (orange, right axis), ACR (pink dashed, far right axis)"></canvas>
+        </div>
+        <div class="chart-legend-note">
+            🔵 eGFR (left axis) &nbsp;|&nbsp; 🟠 Proteinuria (right axis) &nbsp;|&nbsp; 🩷 ACR (far right axis, dashed)
+        </div>
+    </div>
+
+    <!-- FOOTNOTE -->
+    <div class="footnote" id="footnoteRefs">
+        <strong>📚 References:</strong>
+        <strong>NefIgArd:</strong> Nefecon 16 mg/d × 9 mo (Lancet 2023;402:859-870) ·
+        <strong>TESTING:</strong> Reduced-dose steroids (JAMA 2022;328:2210-2219) ·
+        <strong>STOP-IgAN:</strong> Immunosuppression (NEJM 2015;373:2225-2236) ·
+        <strong>APPLAUSE-IgAN:</strong> Iptacopan (NEJM 2024;391:1405-1415) ·
+        <strong>PROTECT:</strong> Sparsentan (Lancet 2023;402:1584-1594) ·
+        <strong>KDIGO 2025:</strong> Kidney Int Suppl, Sept 2025
+    </div>
+
+    <!-- PRINT FOOTER -->
+    <div class="print-footer">
+        Comprehensive IgA Nephropathy Treatment Planner · Generated: <span id="printDate"></span> · KDIGO 2025 Guidelines · For clinical use only
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Set print date
+        document.getElementById('printDate').textContent = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        // DOM
+        const patientDOB = document.getElementById('patientDOB');
+        const patientWeight = document.getElementById('patientWeight');
+        const patientHeight = document.getElementById('patientHeight');
+        const calculatedAge = document.getElementById('calculatedAge');
+        const ageDisplay = document.getElementById('ageDisplay');
+        const bsaValue = document.getElementById('bsaValue');
+        const bmiValue = document.getElementById('bmiValue');
+        const proteinSlider = document.getElementById('proteinSlider');
+        const proteinDigital = document.getElementById('proteinDigital');
+        const egfrSlider = document.getElementById('egfrSlider');
+        const egfrDigital = document.getElementById('egfrDigital');
+        const proteinDisplay = document.getElementById('proteinDisplay');
+        const egfrDisplay = document.getElementById('egfrDisplay');
+        const acrDigital = document.getElementById('acrDigital');
+        const acrConverted = document.getElementById('acrConverted');
+        const mCheck = document.getElementById('mCheck'), eCheck = document.getElementById('eCheck');
+        const sCheck = document.getElementById('sCheck'), tCheck = document.getElementById('tCheck');
+        const cCheck = document.getElementById('cCheck');
+        const mScore = document.getElementById('mScore'), eScore = document.getElementById('eScore');
+        const sScore = document.getElementById('sScore'), tScore = document.getElementById('tScore');
+        const cScore = document.getElementById('cScore');
+        const rpgnSelect = document.getElementById('rpgnSelect');
+        const treatmentContent = document.getElementById('treatmentContent');
+        const riskBadgeSpan = document.getElementById('riskBadgeSpan');
+        const followupEntryBody = document.getElementById('followupEntryBody');
+
+        let followUpChart = null;
+        const visitMonths = [0, 3, 6, 9, 12, 15, 18, 21, 24];
+
+        function calculateAge() {
+            const dob = new Date(patientDOB.value);
+            const today = new Date();
+            let age = today.getFullYear() - dob.getFullYear();
+            const m = today.getMonth() - dob.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+            if (isNaN(age) || age < 0) age = 35;
+            calculatedAge.textContent = age + ' years';
+            ageDisplay.textContent = age;
+            return age;
+        }
+
+        function calculateBSA() {
+            const w = parseFloat(patientWeight.value) || 70;
+            const h = parseFloat(patientHeight.value) || 170;
+            const bsa = Math.sqrt((h * w) / 3600);
+            bsaValue.textContent = bsa.toFixed(2);
+            bmiValue.textContent = (w / ((h/100) ** 2)).toFixed(1);
+            return bsa;
+        }
+
+        function getProteinuria() {
+            const dv = parseFloat(proteinDigital.value);
+            return (!isNaN(dv) && dv >= 0.1 && dv <= 20.0) ? dv : parseFloat(proteinSlider.value);
+        }
+
+        function getEgfr() {
+            const dv = parseInt(egfrDigital.value);
+            return (!isNaN(dv) && dv >= 5 && dv <= 150) ? dv : parseInt(egfrSlider.value);
+        }
+
+        function syncProteinFromSlider() {
+            proteinDigital.value = parseFloat(proteinSlider.value).toFixed(1);
+            proteinDisplay.textContent = parseFloat(proteinSlider.value).toFixed(1);
+        }
+        function syncProteinFromDigital() {
+            const v = parseFloat(proteinDigital.value);
+            if (!isNaN(v) && v >= 0.1 && v <= 20.0) {
+                proteinDisplay.textContent = v.toFixed(1);
+                if (v <= 8.0) proteinSlider.value = v;
+            }
+        }
+        function syncEgfrFromSlider() {
+            egfrDigital.value = parseInt(egfrSlider.value);
+            egfrDisplay.textContent = parseInt(egfrSlider.value);
+        }
+        function syncEgfrFromDigital() {
+            const v = parseInt(egfrDigital.value);
+            if (!isNaN(v) && v >= 5 && v <= 150) {
+                egfrDisplay.textContent = v;
+                if (v >= 8 && v <= 130) egfrSlider.value = v;
+            }
+        }
+
+        function convertAcrToProtein() {
+            const acr = parseFloat(acrDigital.value);
+            if (!isNaN(acr) && acr > 0) {
+                const ep = Math.min(20.0, parseFloat((acr * 0.015).toFixed(1)));
+                acrConverted.textContent = ep.toFixed(1);
+                return ep;
+            } else {
+                acrConverted.textContent = '—';
+                return null;
+            }
+        }
+
+        function updateScores() {
+            mScore.textContent = mCheck.checked ? '1' : '0';
+            eScore.textContent = eCheck.checked ? '1' : '0';
+            sScore.textContent = sCheck.checked ? '1' : '0';
+            tScore.textContent = tCheck.checked ? '1' : '0';
+            cScore.textContent = cCheck.checked ? '1' : '0';
+        }
+
+        function getCycloDose(bsa, age, egfr) {
+            let base = 600;
+            if (age > 60) base *= 0.75;
+            if (egfr < 30) base *= 0.70;
+            if (age > 70) base *= 0.85;
+            const d = bsa * base;
+            return { doseMg: Math.round(d), dosePerM2: Math.round(base), rangeLow: Math.round(bsa*base*0.85), rangeHigh: Math.round(bsa*base*1.15) };
+        }
+
+        function getRiskLevel(p, egfr, mA, eA, cA, sA, tA, rpgn) {
+            if (rpgn !== 'none') return 'rpgn';
+            if (p >= 10.0) return 'nephrotic';
+            if (p >= 3.5 && cA && egfr < 20) return 'very-aggressive';
+            if ((p >= 1.5 && cA && egfr < 40) || p >= 3.0) return 'aggressive';
+            if ((p >= 0.5 && p < 1.5) || (egfr >= 20 && egfr < 60) || (mA || eA || sA || cA)) return 'moderate';
+            return 'standard';
+        }
+
+        function getSelectedProtocol() {
+            if (document.getElementById('protoNefecon').checked) return 'nefecon';
+            if (document.getElementById('protoTesting').checked) return 'testing';
+            if (document.getElementById('protoStopIgAN').checked) return 'stopigan';
+            if (document.getElementById('protoPulse').checked) return 'pulse';
+            return 'nefecon';
+        }
+
+        function buildTreatmentPlan(protein, egfr, riskLevel, bsa, age, rpgn) {
+            const protocol = getSelectedProtocol();
+            const cyclo = getCycloDose(bsa, age, egfr);
+            let html = '';
+            let bc = 'risk-standard', bt = 'Standard';
+            if (riskLevel === 'moderate') { bc = 'risk-moderate'; bt = 'Moderate'; }
+            else if (riskLevel === 'aggressive') { bc = 'risk-aggressive'; bt = 'Aggressive'; }
+            else if (riskLevel === 'very-aggressive') { bc = 'risk-very-aggressive'; bt = 'Very Aggressive'; }
+            else if (riskLevel === 'rpgn') { bc = 'risk-rpgn'; bt = 'RPGN 🚨'; }
+            else if (riskLevel === 'nephrotic') { bc = 'risk-nephrotic'; bt = 'Nephrotic ⚠️'; }
+            riskBadgeSpan.innerHTML = `<span class="risk-badge ${bc}">${bt}</span>`;
+
+            html += `<div class="alert alert-info"><strong>✅ SUPPORTIVE CARE (ALL patients):</strong> ACEi/ARB max dose · SGLT2i (dapagliflozin/empagliflozin 10 mg/d) · Sparsentan 200→400 mg alternative · BP ≤120/70 · Na <2 g/d</div>`;
+
+            if (riskLevel === 'nephrotic') {
+                html += `<div class="alert alert-danger"><strong>⚠️ NEPHROTIC-RANGE PROTEINURIA (≥10 g/d):</strong> Severe glomerular injury. Urgent nephrology consult. Consider anticoagulation if albumin <20 g/L. Strict fluid management.</div>`;
+            }
+
+            if (riskLevel === 'rpgn') {
+                const rl = rpgnSelect.options[rpgnSelect.selectedIndex].text;
+                html += `<div class="alert alert-danger"><strong>🚨 RPGN: ${rl}</strong> — Admit for IV therapy</div>
+                <table class="rx-table"><thead><tr><th>Phase</th><th>Drug</th><th>Dose</th><th>Duration</th></tr></thead><tbody>
+                <tr><td>Pulse</td><td class="drug-name">Methylprednisolone IV</td><td>500-1000 mg/d</td><td>3 days</td></tr>
+                <tr><td>Induction</td><td class="drug-name">Cyclophosphamide IV</td><td><span class="highlight-dose">${cyclo.doseMg} mg</span> (${cyclo.dosePerM2} mg/m²) monthly<br><small>Adj: age ${age>60?'>60':'≤60'}, eGFR ${egfr}</small></td><td>6 mo</td></tr>
+                <tr><td>Maintenance</td><td class="drug-name">Prednisone</td><td>Wk1-4:60mg → Wk5-8:40mg → Wk9-12:30mg → Wk13-24:20mg → Wk25-36:10mg → Wk37-52:5mg stop</td><td>12 mo</td></tr>
+                <tr><td>Prophylaxis</td><td class="drug-name">TMP-SMX</td><td>80/400 mg 3x/wk + Ca/Vit D</td><td>During IS</td></tr></tbody></table>`;
+            } else if (protocol === 'nefecon' && ['aggressive','very-aggressive','moderate','nephrotic'].includes(riskLevel)) {
+                html += `<div class="alert alert-success"><strong>✅ NEFECON (Budesonide TRF) — NefIgArd Protocol</strong></div>
+                <table class="rx-table"><thead><tr><th>Drug</th><th>Dose</th><th>Schedule</th><th>Evidence</th></tr></thead><tbody>
+                <tr><td class="drug-name">Nefecon</td><td><span class="highlight-dose">16 mg PO daily</span> (4×4 mg caps)</td><td>Morning, 1h before food<br><strong>9 months</strong></td>
+                <td class="trial-ref"><strong>NefIgArd</strong> (Lancet 2023)<br>• 9.7 mL/min eGFR benefit at 2y<br>• 48% proteinuria reduction<br>• Grade 2B KDIGO 2025</td></tr></tbody></table>`;
+            } else if (protocol === 'testing' && ['aggressive','very-aggressive','moderate','nephrotic'].includes(riskLevel)) {
+                const md = Math.min(32, Math.round(bsa*1.73*0.4*10)/10);
+                html += `<div class="alert alert-warning"><strong>⚠️ TESTING TRIAL — Reduced-Dose Steroids (JAMA 2022)</strong></div>
+                <table class="rx-table"><thead><tr><th>Phase</th><th>Drug</th><th>Dose</th><th>Duration</th></tr></thead><tbody>
+                <tr><td>Initial</td><td class="drug-name">Methylprednisolone</td><td><span class="highlight-dose">${md} mg/d</span> (0.4 mg/kg)</td><td>Mo 1-2</td></tr>
+                <tr><td>Taper 1</td><td class="drug-name">Methylprednisolone</td><td>${Math.round(md*0.6)} mg/d (60%)</td><td>Mo 3-4</td></tr>
+                <tr><td>Taper 2</td><td class="drug-name">Methylprednisolone</td><td>${Math.round(md*0.3)} mg/d (30%)</td><td>Mo 5-6</td></tr>
+                <tr><td>Final</td><td class="drug-name">Methylprednisolone</td><td>${Math.round(md*0.1)} mg/d → stop</td><td>Mo 7-9</td></tr>
+                <tr><td>Prophylaxis</td><td class="drug-name">TMP-SMX</td><td>80/400 mg 3x/wk</td><td>During steroids</td></tr></tbody></table>
+                <div class="alert alert-info">TESTING: 70% reduction in composite outcome (40% eGFR decline/ESRD/death) vs placebo with fewer SAEs than full-dose.</div>`;
+            } else if (protocol === 'stopigan' && ['aggressive','very-aggressive','nephrotic'].includes(riskLevel)) {
+                html += `<div class="alert alert-warning"><strong>🔬 STOP-IgAN — Full IS (NEJM 2015)</strong></div>
+                <table class="rx-table"><thead><tr><th>Phase</th><th>Drug</th><th>Dose</th><th>Duration</th></tr></thead><tbody>
+                <tr><td>Induction</td><td class="drug-name">Methylprednisolone IV</td><td>1 g IV × 3d (mo 1,3,5)</td><td>3 pulses</td></tr>
+                <tr><td>Oral</td><td class="drug-name">Prednisolone</td><td>0.5 mg/kg qod</td><td>36 mo</td></tr>
+                <tr><td>IS</td><td class="drug-name">Cyclophosphamide → Azathioprine</td><td>1.5 mg/kg/d each</td><td>36 mo</td></tr></tbody></table>
+                <div class="alert alert-info">STOP-IgAN: No significant eGFR benefit vs supportive care. KDIGO 2025 recommends AGAINST routine full IS; reserve for RPGN.</div>`;
+            } else if (riskLevel === 'standard') {
+                html += `<div class="alert alert-success"><strong>🟢 Standard Risk:</strong> No immunomodulation. Supportive care + monitoring q6mo.</div>`;
+            }
+
+            if (['aggressive','very-aggressive','rpgn','nephrotic'].includes(riskLevel)) {
+                html += `<div class="complement-card"><h4>🆕 Complement-Targeted Therapies</h4>
+                <table class="rx-table" style="font-size:0.72rem;"><thead><tr><th>Agent</th><th>Mechanism</th><th>Dose</th><th>Trial</th></tr></thead><tbody>
+                <tr><td class="drug-name">Iptacopan</td><td>Factor B inhibitor</td><td>200 mg PO BID</td><td class="trial-ref">APPLAUSE-IgAN (NEJM 2024)<br>38% proteinuria reduction</td></tr>
+                <tr><td class="drug-name">Narsoplimab</td><td>Anti-MASP-2</td><td>IV weekly</td><td class="trial-ref">ARTEMIS-IgAN (phase 3)</td></tr></tbody></table></div>`;
+            }
+            return html;
+        }
+
+        function buildFollowUpTable() {
+            let rows = '';
+            visitMonths.forEach((m, i) => {
+                const d = new Date(); d.setMonth(d.getMonth() + m);
+                rows += `<tr><td style="font-weight:600;">M${m}</td>
+                <td><input type="date" id="fuDate${i}" value="${d.toISOString().split('T')[0]}"></td>
+                <td><input type="number" id="fuEgfr${i}" placeholder="eGFR" step="0.1"></td>
+                <td><input type="number" id="fuProt${i}" placeholder="g/d" step="0.1"></td>
+                <td><input type="number" id="fuAcr${i}" placeholder="mg/mmol" step="1"></td>
+                <td><input type="number" id="fuBpS${i}" placeholder="SBP" step="1"></td>
+                <td><input type="number" id="fuBpD${i}" placeholder="DBP" step="1"></td>
+                <td><input type="number" id="fuWt${i}" placeholder="kg" step="0.1"></td>
+                <td><input type="text" id="fuNotes${i}" placeholder="Notes" style="width:80px;"></td></tr>`;
+            });
+            followupEntryBody.innerHTML = rows;
+        }
+
+        function generatePredictedData(protein, egfr, riskLevel) {
+            const months = [0,3,6,9,12,15,18,21,24];
+            let pv=[protein], ev=[egfr];
+            for(let i=1;i<months.length;i++){
+                let pf, ef;
+                switch(riskLevel){
+                    case 'rpgn': pf=0.75; ef=1.04; break;
+                    case 'nephrotic': pf=0.72; ef=0.97; break;
+                    case 'very-aggressive': pf=0.78; ef=0.98; break;
+                    case 'aggressive': pf=0.82; ef=0.995; break;
+                    case 'moderate': pf=0.88; ef=0.997; break;
+                    default: pf=0.95; ef=0.999;
+                }
+                pv.push(Math.max(0.05, parseFloat((pv[i-1]*pf).toFixed(1))));
+                ev.push(Math.max(5, parseFloat((ev[i-1]*ef).toFixed(1))));
+            }
+            return {months, proteinVals:pv, egfrVals:ev};
+        }
+
+        function updateChartFromTable() {
+            const egfrData=[], protData=[], acrData=[], labels=[];
+            visitMonths.forEach((m,i)=>{
+                const ev=parseFloat(document.getElementById('fuEgfr'+i)?.value);
+                const pv=parseFloat(document.getElementById('fuProt'+i)?.value);
+                const av=parseFloat(document.getElementById('fuAcr'+i)?.value);
+                if(!isNaN(ev)||!isNaN(pv)||!isNaN(av)){
+                    labels.push('M'+m);
+                    egfrData.push(isNaN(ev)?null:ev);
+                    protData.push(isNaN(pv)?null:pv);
+                    acrData.push(isNaN(av)?null:av);
+                }
+            });
+            if(labels.length===0){
+                const p=getProteinuria(), e=getEgfr();
+                const rl=getRiskLevel(p,e,mCheck.checked,eCheck.checked,cCheck.checked,sCheck.checked,tCheck.checked,rpgnSelect.value);
+                const pred=generatePredictedData(p,e,rl);
+                labels.push(...pred.months.map(m=>'M'+m));
+                egfrData.push(...pred.egfrVals);
+                protData.push(...pred.proteinVals);
+            }
+            renderChart(labels, egfrData, protData, acrData);
+        }
+
+        function renderChart(labels, egfrData, protData, acrData) {
+            const ctx = document.getElementById('followUpChart').getContext('2d');
+            if (followUpChart) followUpChart.destroy();
+
+            const hasAcr = acrData.some(v => v !== null);
+            const maxProt = Math.max(...protData.filter(v=>v!==null), 2);
+            const maxAcr = hasAcr ? Math.max(...acrData.filter(v=>v!==null), 200) : 300;
+
+            const datasets = [
+                {
+                    label: 'eGFR (mL/min/1.73m²)',
+                    data: egfrData,
+                    borderColor: '#1a6bc4',
+                    backgroundColor: 'rgba(26,107,196,0.06)',
+                    borderWidth: 3,
+                    tension: 0.35,
+                    yAxisID: 'y',
+                    fill: true,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#1a6bc4',
+                    pointBorderColor: 'white',
+                    pointBorderWidth: 2,
+                    order: 1,
+                },
+                {
+                    label: 'Proteinuria (g/day)',
+                    data: protData,
+                    borderColor: '#e67e22',
+                    backgroundColor: 'rgba(230,126,34,0.06)',
+                    borderWidth: 3,
+                    tension: 0.35,
+                    yAxisID: 'y1',
+                    fill: true,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#e67e22',
+                    pointBorderColor: 'white',
+                    pointBorderWidth: 2,
+                    order: 2,
+                }
+            ];
+
+            // Always show ACR curve — use predicted ACR if no data entered
+            let acrDisplayData = [...acrData];
+            if (!hasAcr) {
+                // Generate ACR from proteinuria (reverse conversion: g/d ÷ 0.015 ≈ mg/mmol)
+                acrDisplayData = protData.map(p => (p !== null) ? Math.round(p / 0.015) : null);
+            }
+
+            datasets.push({
+                label: 'ACR (mg/mmol)',
+                data: acrDisplayData,
+                borderColor: '#c41e7f',
+                backgroundColor: 'rgba(196,30,127,0.03)',
+                borderWidth: 2.5,
+                borderDash: [7, 4],
+                tension: 0.35,
+                yAxisID: 'y2',
+                fill: false,
+                pointRadius: 4,
+                pointBackgroundColor: '#c41e7f',
+                pointBorderColor: 'white',
+                pointBorderWidth: 1.5,
+                order: 3,
+            });
+
+            const actualMaxAcr = Math.max(...acrDisplayData.filter(v=>v!==null), 200);
+
+            followUpChart = new Chart(ctx, {
+                type: 'line',
+                data: { labels, datasets },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                usePointStyle: true,
+                                padding: 20,
+                                font: { size: 11 },
+                                generateLabels: function(chart) {
+                                    const original = Chart.defaults.plugins.legend.labels.generateLabels(chart);
+                                    original.forEach(l => {
+                                        if (l.text.includes('ACR')) {
+                                            l.fillStyle = 'rgba(196,30,127,0.03)';
+                                            l.strokeStyle = '#c41e7f';
+                                            l.lineDash = [7, 4];
+                                        }
+                                    });
+                                    return original;
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => {
+                                    if (ctx.parsed.y === null) return ctx.dataset.label + ': no data';
+                                    return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            type: 'linear',
+                            position: 'left',
+                            title: { display: true, text: 'eGFR (mL/min/1.73m²)', color: '#1a6bc4', font: { weight: 'bold', size: 12 } },
+                            min: 0, max: 150,
+                            ticks: { color: '#1a6bc4', stepSize: 25 },
+                            grid: { color: '#e5ecf5' }
+                        },
+                        y1: {
+                            type: 'linear',
+                            position: 'right',
+                            title: { display: true, text: 'Proteinuria (g/day)', color: '#e67e22', font: { weight: 'bold', size: 12 } },
+                            min: 0, max: Math.ceil(maxProt * 1.35),
+                            ticks: { color: '#e67e22' },
+                            grid: { drawOnChartArea: false }
+                        },
+                        y2: {
+                            type: 'linear',
+                            position: 'right',
+                            title: { display: true, text: 'ACR (mg/mmol)', color: '#c41e7f', font: { weight: 'bold', size: 12 } },
+                            min: 0, max: Math.ceil(actualMaxAcr * 1.35),
+                            ticks: { color: '#c41e7f' },
+                            grid: { drawOnChartArea: false },
+                            offset: true,
+                        },
+                        x: {
+                            title: { display: true, text: 'Time (months)', font: { size: 11 } },
+                            grid: { color: '#eef2f7' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateAll() {
+            const protein = getProteinuria(), egfr = getEgfr();
+            proteinDisplay.textContent = protein.toFixed(1);
+            egfrDisplay.textContent = egfr;
+            if (parseFloat(proteinSlider.value) !== protein && protein <= 8.0) proteinSlider.value = protein;
+            if (parseInt(egfrSlider.value) !== egfr && egfr >= 8 && egfr <= 130) egfrSlider.value = egfr;
+            const acrEst = convertAcrToProtein();
+            const age = calculateAge(), bsa = calculateBSA();
+            const rl = getRiskLevel(protein, egfr, mCheck.checked, eCheck.checked, cCheck.checked, sCheck.checked, tCheck.checked, rpgnSelect.value);
+            updateScores();
+            treatmentContent.innerHTML = buildTreatmentPlan(protein, egfr, rl, bsa, age, rpgnSelect.value);
+            const pred = generatePredictedData(protein, egfr, rl);
+            const acrPred = pred.proteinVals.map(p => Math.round(p / 0.015));
+            renderChart(pred.months.map(m=>'M'+m), pred.egfrVals, pred.proteinVals, acrPred);
+        }
+
+        function savePlan() {
+            const data = {
+                dob: patientDOB.value, weight: patientWeight.value, height: patientHeight.value,
+                protein: getProteinuria(), egfr: getEgfr(), acr: acrDigital.value,
+                m: mCheck.checked, e: eCheck.checked, s: sCheck.checked, t: tCheck.checked, c: cCheck.checked,
+                rpgn: rpgnSelect.value, protocol: getSelectedProtocol(), followUp: {}
+            };
+            visitMonths.forEach((m,i)=>{
+                data.followUp['m'+m] = {
+                    date: document.getElementById('fuDate'+i)?.value||'',
+                    egfr: document.getElementById('fuEgfr'+i)?.value||'',
+                    prot: document.getElementById('fuProt'+i)?.value||'',
+                    acr: document.getElementById('fuAcr'+i)?.value||'',
+                    bpS: document.getElementById('fuBpS'+i)?.value||'',
+                    bpD: document.getElementById('fuBpD'+i)?.value||'',
+                    wt: document.getElementById('fuWt'+i)?.value||'',
+                    notes: document.getElementById('fuNotes'+i)?.value||''
+                };
+            });
+            const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'IgAN_Plan_'+new Date().toISOString().split('T')[0]+'.json';
+            a.click(); URL.revokeObjectURL(a.href);
+            alert('✅ Plan saved!');
+        }
+
+        function loadPlan() {
+            const inp = document.createElement('input'); inp.type='file'; inp.accept='.json';
+            inp.onchange = function(e) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    try {
+                        const d = JSON.parse(ev.target.result);
+                        if(d.dob) patientDOB.value=d.dob;
+                        if(d.weight) patientWeight.value=d.weight;
+                        if(d.height) patientHeight.value=d.height;
+                        if(d.protein){ proteinDigital.value=d.protein; if(d.protein<=8) proteinSlider.value=d.protein; proteinDisplay.textContent=parseFloat(d.protein).toFixed(1); }
+                        if(d.egfr){ egfrDigital.value=d.egfr; if(d.egfr>=8&&d.egfr<=130) egfrSlider.value=d.egfr; egfrDisplay.textContent=d.egfr; }
+                        if(d.acr) acrDigital.value=d.acr;
+                        mCheck.checked=d.m||false; eCheck.checked=d.e||false; sCheck.checked=d.s||false;
+                        tCheck.checked=d.t||false; cCheck.checked=d.c||false;
+                        if(d.rpgn) rpgnSelect.value=d.rpgn;
+                        if(d.protocol){ document.getElementById('protoNefecon').checked=(d.protocol==='nefecon'); document.getElementById('protoTesting').checked=(d.protocol==='testing'); document.getElementById('protoStopIgAN').checked=(d.protocol==='stopigan'); document.getElementById('protoPulse').checked=(d.protocol==='pulse'); }
+                        if(d.followUp){ Object.keys(d.followUp).forEach(k=>{ const m=parseInt(k.replace('m','')); const idx=visitMonths.indexOf(m); if(idx>=0&&d.followUp[k]){ const f=d.followUp[k]; if(f.date) document.getElementById('fuDate'+idx).value=f.date; if(f.egfr) document.getElementById('fuEgfr'+idx).value=f.egfr; if(f.prot) document.getElementById('fuProt'+idx).value=f.prot; if(f.acr) document.getElementById('fuAcr'+idx).value=f.acr; if(f.bpS) document.getElementById('fuBpS'+idx).value=f.bpS; if(f.bpD) document.getElementById('fuBpD'+idx).value=f.bpD; if(f.wt) document.getElementById('fuWt'+idx).value=f.wt; if(f.notes) document.getElementById('fuNotes'+idx).value=f.notes; }}); }
+                        updateAll(); updateChartFromTable();
+                        alert('✅ Plan loaded!');
+                    } catch(err) { alert('❌ Error: '+err.message); }
+                };
+                reader.readAsText(e.target.files[0]);
+            };
+            inp.click();
+        }
+
+        // Event listeners
+        patientDOB.addEventListener('change', updateAll);
+        patientWeight.addEventListener('input', updateAll);
+        patientHeight.addEventListener('input', updateAll);
+        proteinSlider.addEventListener('input', ()=>{ syncProteinFromSlider(); updateAll(); });
+        egfrSlider.addEventListener('input', ()=>{ syncEgfrFromSlider(); updateAll(); });
+        proteinDigital.addEventListener('input', ()=>{ syncProteinFromDigital(); updateAll(); });
+        proteinDigital.addEventListener('change', ()=>{ syncProteinFromDigital(); updateAll(); });
+        egfrDigital.addEventListener('input', ()=>{ syncEgfrFromDigital(); updateAll(); });
+        egfrDigital.addEventListener('change', ()=>{ syncEgfrFromDigital(); updateAll(); });
+        acrDigital.addEventListener('input', ()=>{ const e=convertAcrToProtein(); if(e&&e<=20){ proteinDigital.value=e.toFixed(1); syncProteinFromDigital(); } updateAll(); });
+        [mCheck,eCheck,sCheck,tCheck,cCheck].forEach(el=>el.addEventListener('change', updateAll));
+        rpgnSelect.addEventListener('change', updateAll);
+        document.querySelectorAll('input[name="protocol"]').forEach(el=>el.addEventListener('change', updateAll));
+        [proteinSlider,egfrSlider].forEach(s=>{ s.addEventListener('keydown',function(e){ const st=parseFloat(this.step); if(e.key==='ArrowRight'||e.key==='ArrowUp'){ e.preventDefault(); this.value=Math.min(parseFloat(this.max),parseFloat(this.value)+st); if(this===proteinSlider) syncProteinFromSlider(); else syncEgfrFromSlider(); updateAll(); } else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){ e.preventDefault(); this.value=Math.max(parseFloat(this.min),parseFloat(this.value)-st); if(this===proteinSlider) syncProteinFromSlider(); else syncEgfrFromSlider(); updateAll(); }});});
+
+        buildFollowUpTable();
+        updateAll();
+
+        window.updateAll = updateAll;
+        window.updateChartFromTable = updateChartFromTable;
+        window.savePlan = savePlan;
+        window.loadPlan = loadPlan;
+    })();
+</script>
+</body>
+</html>
